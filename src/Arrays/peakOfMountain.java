@@ -1,5 +1,5 @@
 package Arrays;
-
+//Using Binary Search
 public class peakOfMountain {
     public static int peakValue1(int[] arr){
         int start=0;
@@ -26,7 +26,7 @@ public class peakOfMountain {
     }
 
     public static void main(String[] args) {
-        int[] arr={1,2,3,4,5,3,2,1};
+        int[] arr={1,2,3,4,3,2,1};
         System.out.println(peakValue1(arr));
     }
 }

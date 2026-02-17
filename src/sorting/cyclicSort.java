@@ -6,7 +6,7 @@ public class cyclicSort {
     public static void cyclic(int[] arr) {
         int i = 0;
         while (i <arr.length) {
-            int correct = arr[i] - 1;//it is the correct position of the element in the arr[i]
+            int correct = arr[i] - 1;//it is the correct position of the element in the arr[i] if range of numbers are 1,n
             if (arr[i] != arr[correct]) {
                 swap(arr, i, correct);
             }
