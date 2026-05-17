@@ -1,7 +1,7 @@
 package Arrays;
 
 public class rotatedArray {
-    public int search(int[] arr, int target) {
+    public static int search(int[] arr, int target) {
         int start=0;
         int end=arr.length-1;
         while (start<end){
@@ -15,6 +15,7 @@ public class rotatedArray {
         return -1;
     }
     public static void main(String[] args) {
-
+        int[] arr={4,5,6,7,0,1,2};
+        System.out.println(search(arr,0));
     }
 }

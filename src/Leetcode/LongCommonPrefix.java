@@ -1,19 +1,35 @@
 package Leetcode;
 
+import java.util.Arrays;
+
 public class LongCommonPrefix {
-    public static String longestCommonPrefix(String[] strs) {
-        String a=strs[0];
-        for (int i=0;i<strs.length;i++){
-            for (int j=0;j<strs[i].length();i++){
-                if (a.charAt(j)==strs[i].charAt(j)){
-                    System.out.println(a.charAt(j));
-                }
-            }
-        }
-        return a;
+    public static String longestCommonPrefix(String[] str) {
+//        int n=str[0].length();
+//        String n1=str[0];
+//        for (String lenght:str)
+//        {
+//            if (lenght.length()<n){
+//                n=lenght.length();
+//                n1=lenght;
+//            }
+//        }
+//        for (String)
+        return "";
     }
     public static void main(String[] args) {
-        String[] str={"Rithul","Rith"};
-        longestCommonPrefix(str);
+        String[] str={"flower","flow","flight"};
+//        String ans=longestCommonPrefix(str);
+//        System.out.println(ans);
+        int n=str[0].length();
+        String n1=str[0];
+        for (String lenght:str)
+        {
+            if (lenght.length()<n){
+                n=lenght.length();
+                n1=lenght;
+            }
+        }
+        System.out.println(n);
+        System.out.println(n1);
     }
 }

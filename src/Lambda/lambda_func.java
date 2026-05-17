@@ -10,4 +10,5 @@ public class lambda_func implements Cloneable {
     public Object clone() throws CloneNotSupportedException {
         return super.clone();
     }
+
 }

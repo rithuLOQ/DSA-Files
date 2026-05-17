@@ -1,5 +1,8 @@
 public class main {
     public static void main(String[] args) {
-        System.out.println((2+3)/2);
+        int a=0;
+        int b=0;
+        System.out.println(a==b);
+        
     }
 }

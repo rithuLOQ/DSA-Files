@@ -1,6 +1,7 @@
 package Search;
 
 public class BinarySearch {
+
     //Searching in the ascending order array
     public static int BinaryAscending(int[] arr,int target){
         int start=0;
@@ -110,7 +111,7 @@ public class BinarySearch {
         int[] arr={1,2,4,5,5,6};
         int[] arr1={9,8,7,6,5,4,2,1,0,-54,-69};
         //int target=4;
-        System.out.println(generalArray(arr,3));
+        System.out.println(generalArray(arr,5677));
         System.out.println(generalArray(arr1,3));
     }
 }

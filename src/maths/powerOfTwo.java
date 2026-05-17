@@ -1,5 +1,5 @@
 package maths;
-
+//https://leetcode.com/problems/power-of-two/submissions/1932307763/
 public class powerOfTwo {
     public static void RS(int n){
         int count=0;
@@ -10,7 +10,7 @@ public class powerOfTwo {
         if (count==1){
             System.out.println("True");
         }
-        else if(count!=1) {
+        else{
             System.out.println("False");
         }
     }

@@ -20,11 +20,11 @@ public class main {
 //        });
         Arrays.sort(students, (o1, o2) -> o1.mark-o2.mark);
         System.out.println(Arrays.toString(students));
-//        if (sanjana.compareTo(sahaana)<0){
-//            System.out.println("Sahaana scored more!!");
-//        }
-//        else {
-//            System.out.println("Sanjana scored more!!");
-//        }
+        if (sanjana.compareTo(sahaana)<0){
+            System.out.println("Sahaana scored more!!");
+        }
+        else {
+            System.out.println("Sanjana scored more!!");
+        }
     }
 }

@@ -26,7 +26,7 @@ public class missingNumCyclic {
            }
        }
        return -1;
-    }
+   }
     public static List<Integer> findDisappearedNumbers(int[] arr){
         List<Integer> nums=new ArrayList<>();
         int i=0;

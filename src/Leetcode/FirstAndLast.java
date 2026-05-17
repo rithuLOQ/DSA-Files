@@ -1,7 +1,7 @@
 package Leetcode;
 
 import java.util.Arrays;
-
+//https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/submissions/1934953759/
 public class FirstAndLast {
         public static void main(String[] args) {
             int[] arr={1,2,3,3,3,4};

@@ -39,8 +39,20 @@ public class missingNumber {
         }
         return target;
     }
+    public int simpleMissingNumber(int[] nums) {
+        int n = nums.length;
+        int sum = (n*(n+1))/2;
+        int i=0;
+        int arrsum = 0;
+        while(i<nums.length){
+            arrsum += nums[i];
+
+            i++;
+        }
+        return sum - arrsum;
+    }
     public static void main(String[] args) {
-        int[] arr1={1,2,4,5};
+        int[] arr1={9,6,4,2,3,5,7,0,1};
        // System.out.println(Arrays.toString(arr1));
         //System.out.println(arr1.length);
         //System.out.println(SimpleBinarySearch(arr1,2));
