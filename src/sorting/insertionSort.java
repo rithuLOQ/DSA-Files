@@ -29,7 +29,7 @@ public class insertionSort {
     }
 
     public static void main(String[] args) {
-        int[] arr={5,4,3,2,1};
+        int[] arr={-1,5,3,4,0};
         insertion(arr);
         System.out.println(Arrays.toString(arr));
     }

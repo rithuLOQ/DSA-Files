@@ -1,30 +1,50 @@
 package Recursion;
 import java.util.Arrays;
 public class bubbleSort {
-    //This approach is done using the triangle method
-    //***
-    //**
-    //*
-    //here the c is incremented when every comparision is done and
-    //r is increment after every large element is placed in the last index
-    static void sort(int arr[],int r,int c){
-        if (r==0){
+    /**
+     * Recursive Bubble Sort using the Inverted Triangle Pattern Method.
+     *
+     * Maps structural recursion to an array:
+     * Row 'r' represents the current sorting boundary (unsorted array size).
+     * Column 'c' represents the current index pointer performing the bubble-up comparisons.
+     *
+     * Visually mirrors this reducing space:
+     * *** (r=3, c moves 0->1->2) -> Largest element bubbles to end
+     * **  (r=2, c moves 0->1)    -> Next largest bubbles to end
+     * *   (r=1, c moves 0)       -> Sorted!
+     *
+     * Time Complexity: O(n²) - Requires tracking roughly (n * n) / 2 recursive states.
+     * Space Complexity: O(n) - Due to the recursive call stack frames. 📈
+     *
+     * Initial Call: sort(arr, arr.length - 1, 0);
+     */
+    static void sort(int arr[], int r, int c) {
+        // BASE CASE 1: The row boundary has shrunk to 0.
+        // This means all elements have been successfully bubbled up, and the array is fully sorted! 🎯
+        if (r == 0) {
             return;
         }
-        if (r>c){
-            //Helps to find the largest number in every iteration and swaps it continuously until it reaches the  last index
-            if (arr[c]>arr[c+1]){
-                int temp=arr[c];
-                arr[c]=arr[c+1];
-                arr[c+1]=temp;
+
+        // INNER LOOP BEHAVIOR: As long as column 'c' is within the row 'r' boundary
+        if (r > c) {
+            // Core Bubble Sort Logic: Compare adjacent elements at index 'c' and 'c+1'
+            if (arr[c] > arr[c + 1]) {
+                // Swap if the current element is greater than the next element
+                int temp = arr[c];
+                arr[c] = arr[c + 1];
+                arr[c + 1] = temp;
             }
-            sort(arr,r,c+1);
+
+            // Recursive Call: Act like 'c++' in a standard loop.
+            // Move to the next index in the same row to continue bubbling the largest element forward.
+            sort(arr, r, c + 1);
         }
-        //Once the largest element of each iteration is reached the last index of the iteration range
-        //the program resets the iteration to 0 and reduces the size of the array to -1 because as we know the last index contains the
-        //largest element in ascending order
-        else{
-            sort(arr,r-1,0);
+
+        // OUTER LOOP BEHAVIOR: Triggered when 'c' reaches the end of the row boundary (c == r)
+        else {
+            // The largest element of this pass has successfully reached its final position at index 'r'.
+            // We now decrement 'r' to shrink the unsorted zone (r - 1) and reset the column pointer to 0.
+            sort(arr, r - 1, 0);
         }
     }
 

@@ -84,6 +84,8 @@ public class subSequence {
             for (int i=0;i<n;i++){
                 //since the previous elements of the outer arrays should also be considered in the new iteration
                 //inner array contains the elements of outer array by outer.get(i)
+                //By passing outer.get(i) directly into the constructor new ArrayList<>(...), Java performs an element-by-element copy.
+                //It loops through the old list, grabs all the individual integers inside it, and copies them into the brand-new inner list.
                 List<Integer> inner =new ArrayList<>(outer.get(i));
                 //adding the elements in the inner sub array
                 inner.add(list);
@@ -123,9 +125,9 @@ public class subSequence {
     }
     public static void main(String[] args) {
 //        subset("","rithul");
-        int[] arr={1,2,2};
+        int[] arr={1,2,3};
         ArrayList<String> sub=new ArrayList<>();
-        List<List<Integer>> subs=subsetDuplicate(arr);
+        List<List<Integer>> subs=subsetInIteration(arr);
         System.out.println(subs);
     }
 }
