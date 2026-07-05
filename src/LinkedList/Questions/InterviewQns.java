@@ -533,6 +533,63 @@ public class InterviewQns {
         head = prevHead.next;
         return head;
     }
+
+    //https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/description/?envType=daily-question&envId=2026-06-15
+    public ListNode deleteMiddle(ListNode head) {
+        // ==========================================
+        // 1. SAFETY SHIELD / EDGE CASES
+        // ==========================================
+        // If the list is completely empty (head == null)
+        // OR if there is only one single node in the entire list (head.next == null),
+        // then removing the "middle" element leaves us with nothing.
+        // We return null immediately. This prevents NullPointerExceptions (NPEs) later!
+        if (head == null || head.next == null) {
+            return null;
+        }
+
+        // ==========================================
+        // 2. POINTER INITIALIZATION
+        // ==========================================
+        // The Classic Tortoise and Hare approach:
+        ListNode slow = head; // Moves 1 step at a time. Will land exactly on the middle node.
+        ListNode fast = head; // Moves 2 steps at a time. Used to find the end of the list.
+
+        // The "Chaser" Node:
+        // We create a fake 'dummy' node that sits right before the head.
+        // We attach 'temp' to it. This ensures 'temp' always trails exactly ONE step behind 'slow'.
+        // Why? To delete 'slow', we need to change the pointer of the node right BEFORE it!
+        ListNode temp = new ListNode(0);
+        temp.next = slow;
+
+        // ==========================================
+        // 3. THE FAST & SLOW MARCH (THE LOOP)
+        // ==========================================
+        // CRITICAL CONDITION: We check 'fast != null' (for even-length lists)
+        // AND 'fast.next != null' (for odd-length lists).
+        // If we skip the 'fast.next != null' check, doing 'fast.next.next' on the last node
+        // would try to read properties of 'null', crashing the program with an NPE! 💥
+        while (fast != null && fast.next != null) {
+            fast = fast.next.next; // Hare leaps forward 2 steps
+            slow = slow.next;      // Tortoise walks forward 1 step
+            temp = temp.next;      // Chaser follows behind slow 1 step
+        }
+
+        // ==========================================
+        // 4. THE DELETION SURGERY
+        // ==========================================
+        // Once the loop stops:
+        // 'slow' is pointing exactly at the middle node we want to get rid of.
+        // 'temp' is pointing at the node directly before the middle node.
+
+        // Reroute temp's next pointer to skip over 'slow' and link directly to 'slow.next'.
+        temp.next = slow.next;
+
+        // Isolate the deleted node completely by severing its remaining link (Good Practice ✂️)
+        slow.next = null;
+
+        // Return the starting point of our freshly modified list!
+        return head;
+    }
     public InterviewQns(){
         this.size=0;
     }

@@ -1,0 +1,467 @@
+//https://leetcode.com/problems/flatten-binary-tree-to-linked-list/submissions/2040622328/
+public void flatten(TreeNode root) {
+      // Start from the root of the tree
+      TreeNode node = root;
+
+      // Traverse the tree until we reach the end of the flattened list
+      while (node != null) {
+
+          // Condition 1: If the current node has a left subtree,
+          // we need to weave it into the right side.
+          if (node.left != null) {
+
+              // Find the rightmost node in the left subtree.
+              // This node will become the connection point to the current node's right subtree.
+              TreeNode current = node.left;
+              while (current.right != null) {
+                  current = current.right;
+              }
+
+              // Step 1: Connect the rightmost node of the left subtree
+              // to the current node's original right subtree.
+              current.right = node.right;
+
+              // Step 2: Move the entire left subtree to the right side.
+              node.right = node.left;
+
+              // Step 3: Clear the left pointer since it's now a flattened "linked list".
+              node.left = null;
+          }
+
+          // Condition 2: Move on to the next node on the right.
+          // If we entered the 'if' block, this moves us into what *used* to be the left subtree.
+          // If there was no left subtree, it simply moves down the existing right chain.
+          node = node.right;
+      }
+}
+
+
+
+
+//https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/
+// Function to find the lowest common ancestor of two nodes (p and q) in a Binary Tree
+public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+
+    // Base Case 1: If we reach the end of a branch (null), there's nothing to find here.
+    if (root == null) {
+        return null;
+    }
+
+    // Base Case 2: If the current node is either 'p' or 'q', we've found one of the targets!
+    // We return this node up the call stack to let the parent know we found it.
+    if (root == p || root == q) {
+        return root;
+    }
+
+    // Recursively search for p and q in the left subtree
+    TreeNode left = lowestCommonAncestor(root.left, p, q);
+
+    // Recursively search for p and q in the right subtree
+    TreeNode right = lowestCommonAncestor(root.right, p, q);
+
+    // If BOTH the left and right subtrees returned a non-null value, it means:
+    // One target node (p or q) was found on the left side, and the other was found on the right side.
+    // Therefore, the current 'root' is their lowest common ancestor!
+    if (left != null && right != null) {
+        return root;
+    }
+
+    // If we reach here, it means we didn't find targets on both sides.
+    // - If 'left' is null, it means neither p nor q was found in the left subtree. So, we return whatever the right subtree found.
+    // - If 'left' is NOT null (meaning 'right' must be null), we return the left result.
+    return left == null ? right : left;
+}
+
+
+
+//https://leetcode.com/problems/kth-smallest-element-in-a-bst/
+int count = 0; // Global counter to keep track of how many nodes we have visited in sorted order
+
+public int kthSmallest(TreeNode root, int k) {
+   // Start the recursive search and extract the integer value from the returned node
+   return helper(root, k).val;
+}
+
+private TreeNode helper(TreeNode node, int k) {
+    // Base Case: If we hit a null node (beyond a leaf), we didn't find the target here
+    if (node == null){
+        return null;
+    }
+
+    // 1. LEFT: Deep dive into the left subtree (searching for smaller elements)
+    TreeNode left = helper(node.left, k);
+
+    // 2. EARLY RETURN: Check if the left subtree already found the kth smallest node.
+    // If 'left' is not null, it means the answer was discovered deeper down.
+    // We immediately return it to bubble it up the call stack, skipping the rest of this node's logic.
+    if (left != null){
+        return left;
+    }
+
+    // 3. ROOT: Process the current node (In-order step)
+    count++; // We are visiting the next smallest element, so increment the counter
+
+    // Check if the current node is the kth smallest element we are looking for
+    if (count == k){
+        return node; // Found it! Return this node up to the parent
+    }
+
+    // 4. RIGHT: If the answer wasn't in the left subtree and isn't the current node,
+    // search the right subtree (larger elements) and return whatever it finds.
+    return helper(node.right, k);
+}
+
+
+
+
+// Encodes a tree to a single string.
+    public String serialize(TreeNode root){
+        // Using StringBuffer because it is much more memory-efficient and faster
+        // than standard String concatenation (+) when building strings dynamically.
+        StringBuffer tree = new StringBuffer();
+        serializeHelper(root, tree);
+        return tree.toString();
+    }
+
+    void serializeHelper(TreeNode node, StringBuffer list){
+        // BASE CASE: If we hit an empty branch, we must record a placeholder ("null").
+        // This is critical because it tells the deserializer exactly where a branch ends,
+        // allowing it to reconstruct the exact shape of the original tree.
+        if (node == null){
+            list.append("null,");
+            return;
+        }
+
+        // PRE-ORDER TRAVERSAL (Node -> Left -> Right):
+        // 1. Process the current node. Append its value and a comma delimiter.
+        list.append(Integer.toString(node.val)).append(",");
+
+        // 2. Recursively serialize the entire left subtree.
+        serializeHelper(node.left, list);
+
+        // 3. Recursively serialize the entire right subtree.
+        serializeHelper(node.right, list);
+    }
+
+    // Decodes your encoded data to tree.
+    public TreeNode deserialize(String tree) {
+        // Edge case handling: An empty string means an empty tree.
+        if (tree.isEmpty()) return null;
+
+        // Split the string by commas to get our sequence of values.
+        // We wrap Arrays.asList inside a new ArrayList to ensure the list is mutable,
+        // which allows us to use the .remove() method later.
+        List<String> list = new ArrayList<>(Arrays.asList(tree.split(",")));
+
+        // CLEVER OPTIMIZATION: Reversing the list.
+        // Why? In an ArrayList, removing the first element takes O(n) time because all
+        // subsequent elements must shift left. By reversing the list, the "first" elements
+        // are now at the "end". Removing from the end of an ArrayList takes O(1) time.
+        Collections.reverse(list);
+
+        return deserializeHelper(list);
+    }
+
+    private TreeNode deserializeHelper(List<String> list){
+        // Pop the last element off our reversed list.
+        // This simulates reading the original string efficiently from left to right.
+        String val = list.remove(list.size() - 1);
+
+        // Fast marker check: If the string starts with 'n', it must be our "null" marker.
+        // (Note: Negative numbers start with '-', so this is perfectly safe).
+        if (val.charAt(0) == 'n'){
+            return null;
+        }
+
+        // Create the current node with the parsed integer value.
+        TreeNode node = new TreeNode(Integer.parseInt(val));
+
+        // Since we serialized using Pre-order (Node -> Left -> Right),
+        // we must deserialize in the exact same sequence.
+
+        // First, build out the left side completely...
+        node.left = deserializeHelper(list);
+
+        // ...then build out the right side.
+        node.right = deserializeHelper(list);
+
+        return node; // Return the fully constructed subtree back up the chain.
+    }
+
+
+
+public boolean hasPathSum(TreeNode node, int targetSum) {
+    // 1. THE NULL CHECK (Prevents NullPointerException)
+    // If we reach a null node, there is no path here, so return false.
+    if (node == null) {
+        return false;
+    }
+
+    // 2. THE LEAF CHECK
+    // A valid path must end at a leaf node (no left or right children).
+    // If we are at a leaf, we check if the remaining target sum exactly equals this node's value.
+    if (node.left == null && node.right == null) {
+        return targetSum == node.val;
+    }
+
+    // 3. THE RECURSIVE TRAVERSAL
+    // Subtract the current node's value from the target sum.
+    int remainingSum = targetSum - node.val;
+
+    // Check both the left and right subtrees.
+    // The "||" (OR) operator means if EITHER the left or right path is true, it returns true!
+    return hasPathSum(node.left, remainingSum) || hasPathSum(node.right, remainingSum);
+}
+
+
+
+public TreeNode sortedListToBST(ListNode head) {
+    // --------------------------------------------------------
+    // 1. BASE CASES 🧱
+    // --------------------------------------------------------
+    // If the list is completely empty, there's no tree to build.
+    if (head == null) return null;
+
+    // If there is only one node left, it becomes a leaf node without children.
+    if (head.next == null) return new TreeNode(head.val);
+
+    // --------------------------------------------------------
+    // 2. FINDING THE MIDDLE (Fast & Slow Pointers) 🕵️‍♂️
+    // --------------------------------------------------------
+    ListNode fast = head; // Moves 2x speed to find the end
+    ListNode slow = head; // Moves 1x speed to land exactly in the middle
+    ListNode prev = head; // Trails right behind 'slow' so we can split the list
+
+    while (fast != null && fast.next != null) {
+        prev = slow;
+        fast = fast.next.next;
+        slow = slow.next;
+    }
+
+    // --------------------------------------------------------
+    // 3. SEVERING THE LIST ✂️
+    // --------------------------------------------------------
+    // By setting prev.next to null, we break the linked list into two independent halves.
+    // Left half: starts at 'head' and ends at 'prev'
+    // Right half: starts at 'slow.next' and goes to the end
+    if (prev != null) {
+        prev.next = null;
+    }
+
+    // --------------------------------------------------------
+    // 4. BUILDING THE TREE 🌲
+    // --------------------------------------------------------
+    // The middle element of a sorted list is the perfect root for a balanced BST.
+    TreeNode root = new TreeNode(slow.val);
+
+    // Recursively build the left subtree using the left half of the list.
+    // (We only do this if the left half actually exists)
+    if (head != slow) {
+        root.left = sortedListToBST(head);
+    }
+
+    // Recursively build the right subtree using the right half of the list.
+    if (slow.next != null) {
+        root.right = sortedListToBST(slow.next);
+    }
+
+    return root;
+}
+
+
+
+
+class Solution {
+    // Global list to store all paths as lists of integers during traversal
+    ArrayList<ArrayList<Integer>> AllPaths = new ArrayList<>();
+
+    public List<String> binaryTreePaths(TreeNode root) {
+        // CRITICAL: Clear global state because LeetCode runs multiple test cases
+        // on the same instance. This prevents data leaking between tests! 🎯
+        AllPaths.clear();
+
+        List<String> finalList = new ArrayList<>();
+
+        // Kick off the recursive helper with an empty tracking list
+        helperbinaryTreePaths(root, new ArrayList<>());
+
+        // Process the collected paths and format them into the required string style
+        for (ArrayList<Integer> list : AllPaths) {
+            StringBuilder temp = new StringBuilder(); // StringBuilder is faster than StringBuffer for local operations ⚡
+
+            for (int i = 0; i < list.size(); i++) {
+                temp.append(list.get(i));
+
+                // Append the arrow delimiter only if it's NOT the last node in the current path
+                if (i < list.size() - 1) {
+                    temp.append("->");
+                }
+            }
+            finalList.add(temp.toString());
+        }
+
+        return finalList;
+    }
+
+    public void helperbinaryTreePaths(TreeNode node, ArrayList<Integer> pathList) {
+        // Base Case: If we hit a null child, stop traversing down this branch
+        if (node == null) {
+            return;
+        }
+
+        // 1. Choose: Add the current node's value to our active tracking path
+        pathList.add(node.val);
+
+        // 2. Goal check: If it's a leaf node (no children), we found a complete path!
+        if (node.left == null && node.right == null) {
+            // Take a deep snapshot copy because pathList is passed by reference and will mutate later
+            AllPaths.add(new ArrayList<>(pathList));
+        }
+
+        // 3. Explore: Recurse down the left and right subtrees
+        helperbinaryTreePaths(node.left, pathList);
+        helperbinaryTreePaths(node.right, pathList);
+
+        // 4. Un-choose (Backtrack): Remove this node before returning to the parent call.
+        // This ensures the list is perfectly clean for sibling subtrees! 🔄
+        pathList.remove(pathList.size() - 1);
+    }
+}
+
+
+
+class Solution {
+    public int sumOfLeftLeaves(TreeNode root) {
+        // Base case: if the node is null, return 0 🛑
+        if (root == null) {
+            return 0;
+        }
+
+        int sum = 0;
+
+        // Look ahead: Check if the left child exists and is a leaf node 🍃
+        if (root.left != null && root.left.left == null && root.left.right == null) {
+            sum += root.left.val; // Found a left leaf! Add its value.
+        }
+
+        // Recursively find left leaves in both left and right subtrees 🌿
+        sum += sumOfLeftLeaves(root.left);
+        sum += sumOfLeftLeaves(root.right);
+
+        return sum;
+    }
+}
+
+
+
+class Solution {
+    // 1. Initialize 'diff' to the maximum possible integer value.
+    // This ensures that the very first difference we calculate will
+    // definitely be smaller than 'diff' and will overwrite it.
+    int diff = Integer.MAX_VALUE;
+
+    // 2. 'prev' keeps track of the node we visited JUST BEFORE the current node.
+    // In an inorder traversal of a BST, 'prev' will always represent
+    // the value immediately preceding the current node in sorted order.
+    // NOTE: Initializing as 'new TreeNode()' can cause a bug on the first node
+    // because it will compare the first node's value with a dummy node's value (usually 0).
+    // It is safer to initialize it to 'null' so we can skip the first comparison.
+    TreeNode prev = null;
+
+    public int getMinimumDifference(TreeNode node) {
+        // Kick off the recursive inorder traversal starting from the root
+        inorder(node);
+
+        // After traversing the whole tree, 'diff' will hold the minimum difference found
+        return diff;
+    }
+
+    public void inorder(TreeNode node) {
+        // BASE CASE: If we reach a null child (beyond a leaf node),
+        // we stop going deeper and return up the call stack.
+        if (node == null) {
+            return;
+        }
+
+        // STEP 1: GO LEFT 👈
+        // Recursively visit the left subtree. In a BST, all values
+        // smaller than the current node's value are on the left.
+        inorder(node.left);
+
+        // STEP 2: PROCESS THE CURRENT NODE 📍
+        // If 'prev' is not null, it means we have already visited at least one node.
+        // Because inorder traversal processes a BST in strictly ascending order,
+        // the minimum difference will always be found between adjacent values in that order.
+        if (prev != null) {
+            // Calculate the absolute difference between the current node value and the previous node value.
+            // Update 'diff' if this new difference is smaller than our current minimum.
+            diff = Math.min(diff, Math.abs(node.val - prev.val));
+        }
+
+        // CRITICAL STEP: Move the 'prev' pointer forward!
+        // The current node now becomes the "previous" node for the next step of the traversal.
+        prev = node;
+
+        // STEP 3: GO RIGHT 👉
+        // Recursively visit the right subtree. In a BST, all values
+        // greater than the current node's value are on the right.
+        inorder(node.right);
+    }
+}
+
+
+
+
+
+public List<Integer> largestValues(TreeNode root) {
+    // Initialize the result list to store the largest value of each row
+    List<Integer> list = new ArrayList<>();
+
+    // Edge Case: If the tree is empty, return the empty list 🌲
+    if (root == null) {
+        return list;
+    }
+
+    // Initialize a Queue to facilitate Breadth-First Search (BFS) / Level-Order Traversal
+    Queue<TreeNode> queue = new LinkedList<>();
+
+    // Seed the queue with the root node to kick off the traversal
+    queue.add(root);
+
+    // Loop continues as long as there are nodes left to process in the tree
+    while (!queue.isEmpty()) {
+        // Capture the number of elements at the CURRENT level before adding any children
+        int queueSize = queue.size();
+
+        // Initialize maxQueue to the smallest possible integer.
+        // This ensures any node value in the row will be larger than the initial value.
+        int maxQueue = Integer.MIN_VALUE;
+
+        // Iterate exactly 'queueSize' times to process all nodes belonging strictly to the current level
+        for (int i = 0; i < queueSize; i++) {
+            // Remove the front node from the queue
+            TreeNode temp = queue.poll();
+
+            // If the current node's value is greater than our running maximum, update maxQueue 🎯
+            if (temp.val > maxQueue) {
+                maxQueue = temp.val;
+            }
+
+            // If a left child exists, add it to the queue to be processed in the NEXT level
+            if (temp.left != null) {
+                queue.add(temp.left);
+            }
+
+            // If a right child exists, add it to the queue to be processed in the NEXT level
+            if (temp.right != null) {
+                queue.add(temp.right);
+            }
+        }
+
+        // After processing all nodes of the current level, add the maximum value found to the result list
+        list.add(maxQueue);
+    }
+
+    // Return the final list containing the maximum values from top to bottom row 🏁
+    return list;
+}

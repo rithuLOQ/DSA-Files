@@ -1,0 +1,81 @@
+import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
+
+public int[][] merge(int[][] intervals) {
+    // ==========================================
+    // BASE CASE EDGE CHECK
+    // ==========================================
+    // If there is 0 or 1 interval, it is impossible for any overlapping
+    // to exist. We can just return the input array as-is.
+    if (intervals.length <= 1) {
+        return intervals;
+    }
+
+    // ==========================================
+    // STEP 1: SORT BY START TIMES 🗂️
+    // ==========================================
+    // We sort the rows based on the 0th element of each subarray (the start times).
+    // Sorting ensures that if intervals overlap, they WILL be adjacent to each other
+    // in the array, allowing us to find them in a single linear scan.
+    Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
+
+    // ==========================================
+    // STEP 2: INITIALIZATION 🏁
+    // ==========================================
+    // We use a List of int[] to dynamically hold our merged intervals
+    // because we don't know ahead of time how many merged intervals we will get.
+    List<int[]> result = new ArrayList<>();
+
+    // We grab the very first interval to act as our active "baseline".
+    // We add it to our result list immediately. Since Java passes objects by
+    // reference, any changes we make to 'currentInterval' will automatically
+    // update inside the 'result' list!
+    int[] currentInterval = intervals[0];
+    result.add(currentInterval);
+
+    // ==========================================
+    // STEP 3: THE LINEAR MERGE LOOP 🔄
+    // ==========================================
+    // We start looping from index 1 because index 0 is already our 'currentInterval'.
+    for (int i = 1; i < intervals.length; i++) {
+        int[] nextInterval = intervals[i];
+
+        // Let's grab the boundaries for clear readability:
+        // currentInterval = [currentStart, currentEnd]
+        // nextInterval    = [nextStart,    nextEnd]
+        int currentEnd = currentInterval[1];
+        int nextStart = nextInterval[0];
+        int nextEnd = nextInterval[1];
+
+        // CONDITION CHECK FOR OVERLAP:
+        // If the current interval ends AFTER OR AT THE SAME TIME the next interval starts,
+        // they are overlapping (e.g., [1, 4] and [3, 6] -> 4 >= 3).
+        if (currentEnd >= nextStart) {
+
+            // MERGE OPERATION:
+            // Since they overlap, we combine them. The start time stays the same (thanks to sorting),
+            // but the end time must expand to the furthest reaching end point.
+            // Example: Merging [1, 5] and [2, 4] should result in [1, 5] (Math.max(5, 4)).
+            currentInterval[1] = Math.max(currentEnd, nextEnd);
+
+        } else {
+            // NO OVERLAP OPERATION:
+            // If the current interval ends BEFORE the next one starts (e.g., [1, 3] and [4, 6]),
+            // they do not touch. We cannot expand the current interval anymore.
+
+            // Switch our active tracking pointer to the 'nextInterval' and add it to our list.
+            currentInterval = nextInterval;
+            result.add(currentInterval);
+        }
+    }
+
+    // ==========================================
+    // STEP 4: CONVERT BACK TO 2D ARRAY 📤
+    // ==========================================
+    // The problem requires an int[][] return type.
+    // We convert our dynamic List back into a fixed-size 2D array.
+    // Specifying 'new int[result.size()][]' tells Java the precise number of rows to create.
+    return result.toArray(new int[result.size()][]);
+}
+

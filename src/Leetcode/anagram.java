@@ -2,6 +2,7 @@ package Leetcode;
 
 public class anagram {
     public static boolean isAnagram(String s, String t) {
+        //right code for wrong question
         if (s.length()==0){
             return false;
         }
