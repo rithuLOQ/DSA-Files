@@ -1,27 +1,24 @@
 package Recursion;
 
 public class main {
-    static void message(){
-        System.out.println("Hello World 1");
-        message1();
+    public static int BS(int[] arr, int num){
+        return helper(arr, num, 0, arr.length - 1);
     }
-    static void message1(){
-        System.out.println("Hello World 2");
-        message2();
-    }
-    static void message2(){
-        System.out.println("Hello World 3");
-        message3();
-    }
-    static void message3(){
-        System.out.println("Hello World 4");
-        message4();
-    }
-    static void message4(){
-        System.out.println("Hello World 5");
+
+    private static int helper(int[] arr, int target, int start, int end) {
+        if (start > end){
+            return -1;
+        }
+        int mid = start + (end - start) / 2;
+        if (arr[mid] > target){
+           return helper(arr, target, start, mid - 1);
+        } else if (arr[mid] < target) {
+           return helper(arr, target, mid + 1, end);
+        }
+        return mid;
     }
 
     public static void main(String[] args) {
-        message();
+        System.out.println(BS(new int[]{-1,0,3,5,9,12}, 2));
     }
 }
