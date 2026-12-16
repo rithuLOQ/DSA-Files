@@ -156,7 +156,7 @@ public class LL {
         System.out.println("Deleted Value: " + val);
         display();
     }
-    //Returns the value of the given index
+    //Returns the value of the given index. 1-Based
     public int getValue(int index) {
         Node temp=head;
         for (int i=1;i<index;i++){
@@ -377,7 +377,7 @@ class Solution {
         Node current=head;
         Node prev=null;
         // skip the first left-1 nodes
-        for (int i=0;i<left-1 && current!=null ;i++){
+        for (int i=0;i < left - 1 && current != null ;i++){
             prev=current;
             current=current.next;
         }
@@ -385,7 +385,7 @@ class Solution {
         Node last=prev;
         Node after=current.next;
         // reverse between left and right
-        for (int i = 0; i < left-right+1 && current!=null; i++) {
+        for (int i = 0; i < right-left+1 && current!=null; i++) {
             current.next=prev;
             prev=current;
             current=after;

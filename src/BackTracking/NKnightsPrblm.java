@@ -14,11 +14,11 @@ public class NKnightsPrblm {
             return;
         }
         //if the pointer is at last row and column then skip the recursion to avoid out of bound error
-        if (row == board.length-1 && col== board.length){
+        if (row == board.length-1 && col == board.length){
             return;
         }
         //if the pointer in any row is in its last column then move to the next row
-        if (col== board.length){
+        if (col == board.length){
             NKnights(board, row+1, 0, knights);
             return;
         }
